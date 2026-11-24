@@ -28,6 +28,7 @@ namespace renderengine {
 namespace gl {
 
 ImageManager::ImageManager(GLESRenderEngine* engine) : mEngine(engine) {
+    mThread = std::thread([this]() { threadMain(); });
     pthread_setname_np(mThread.native_handle(), "ImageManager");
     // Use SCHED_FIFO to minimize jitter
     struct sched_param param = {0};
